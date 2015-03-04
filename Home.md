@@ -16,3 +16,13 @@ Release 1.0 will include these features:
 
 These features will not be supported (unless somebody writes a plugin):
 * line breaks and page breaks
+* specialised or avant garde notations
+* cross-staff voices
+* 
+
+The solution is split in modules to avoid dependencies on other libraries.
+
+The central module is Model which models an abstraction of the music. The classes in this module define the music as notes, pitches, clefs etc., but without any knowledge of how the music is displayed.
+Model is independent of all other libraries except Math, but including browser variables like window and document. Therefore, it can be used outside of browsers, e.g. in Node.js programs.
+
+The module Application includes the Application class. An instance of this class controls one score object and various plugins. It contains a centralised Status object that can notify other objects about status changes. It also centralises message flow and command processing. Plugins can include validators, which makes calculations based on the model after each change. That can be beaming, spacing, or displaying.
